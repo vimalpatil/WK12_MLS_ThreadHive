@@ -30,7 +30,7 @@ Frontend (`cd threadhive-frontend`):
 
 Backend needs a `.env` (copy `.env.example`): `MONGODB_URI`, `PORT`, `JWT_SECRET`, and the AI keys (`GEMINI_API_KEY`/`GEMINI_MODEL` or `OPENAI_API_KEY`/`OPENAI_MODEL`).
 
-**The frontend hardcodes the backend at `http://localhost:5000/api`** (`src/api/axiosInstance.js`), but `server.js` defaults to port **3000** when `PORT` is unset. You must set `PORT=5000` in the backend `.env` (as `.env.example` does) or the frontend cannot reach the API.
+**The frontend reads the backend URL from `VITE_API_BASE_URL`** (`src/api/axiosInstance.js`; see `threadhive-frontend/.env.example`), defaulting to `http://localhost:5000/api`. Vite bakes it in at build time, so changing it requires a rebuild (the frontend Dockerfile takes it as a build arg, default `http://localhost:8080/api`). Note `server.js` defaults to port **3000** when `PORT` is unset, so for local dev set `PORT=5000` in the backend `.env` (as `.env.example` does) or point `VITE_API_BASE_URL` at the right port.
 
 ## Backend architecture
 
